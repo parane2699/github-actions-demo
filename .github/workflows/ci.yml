@@ -1,0 +1,18 @@
+name: Basic CI Workflow
+
+on:
+  push:
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Give Execute Permission
+        run: chmod +x scripts/validate.sh
+
+      - name: Run Validation Script
+        run: ./scripts/validate.sh
